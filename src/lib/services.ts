@@ -7,8 +7,13 @@ export interface Service {
   line: string;
 }
 
-export const tabs: { id: ServiceTab; label: string; intro: string }[] = [
-  { id: "business", label: "Business and sites", intro: "Offices, shops, pubs and building sites." },
+export const tabs: { id: ServiceTab; label: string; intro: string; note?: string }[] = [
+  {
+    id: "business",
+    label: "Business and sites",
+    intro: "Offices, shops, pubs and building sites.",
+    note: "Close links to the local building trade, so site rules, welfare standards and handover dates are already understood.",
+  },
   { id: "homes", label: "Homes and lets", intro: "Holiday lets, rentals and homes." },
 ];
 

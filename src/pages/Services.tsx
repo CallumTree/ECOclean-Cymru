@@ -42,6 +42,8 @@ export default function Services() {
           ))}
         </nav>
 
+        {current.note && <p className="mt-5 max-w-2xl text-muted-foreground">{current.note}</p>}
+
         <ul className="mt-5 divide-y rounded-lg border">
           {services
             .filter((s) => s.tab === current.id)
