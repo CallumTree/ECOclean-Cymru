@@ -1,0 +1,182 @@
+import { useState, type FormEvent } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Layout } from "@/components/Layout";
+import { OTHER_SERVICE, services } from "@/lib/services";
+import {
+  CONTACT_EMAIL,
+  PHONE_HREF,
+  WEB3FORMS_ACCESS_KEY,
+  WHATSAPP_DISPLAY_NUMBER,
+  whatsappLink,
+} from "@/lib/constants";
+
+const options = [...services.map(({ id, title }) => ({ id, title })), OTHER_SERVICE];
+
+const steps = ["Send your details", "Leanne gets in touch", "You get a quote"];
+
+const labelClass = "mb-1.5 block font-medium text-foreground";
+
+export default function Quote() {
+  const [params] = useSearchParams();
+  const preselected = options.some((o) => o.id === params.get("service")) ? params.get("service")! : "";
+  const [service, setService] = useState(preselected);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    const name = String(form.get("name")).trim();
+
+    const payload = new FormData();
+    payload.append("access_key", WEB3FORMS_ACCESS_KEY);
+    // Web3Forms rejects any submission where this hidden honeypot is ticked.
+    if (form.get("botcheck")) payload.append("botcheck", "on");
+    payload.append("subject", `New enquiry from ${name} — ecocleancymru.com`);
+    payload.append("from_name", "ECOclean Cymru website");
+    payload.append("service", options.find((o) => o.id === service)?.title ?? "Not specified");
+    payload.append("postcode", String(form.get("postcode")).trim());
+    payload.append("name", name);
+    payload.append("phone_or_email", String(form.get("contact")).trim());
+    payload.append("message", String(form.get("details")).trim());
+
+    setStatus("sending");
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body: payload });
+      const result = await response.json();
+      if (!result.success) throw new Error(result.message);
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  return (
+    <Layout>
+      <div className="container-site max-w-2xl py-6 md:py-14">
+        <h1 className="text-4xl text-foreground md:text-5xl">Get a quote</h1>
+
+        <ol className="mt-4 grid grid-cols-3 gap-2 text-sm text-foreground">
+          {steps.map((step, i) => (
+            <li key={step} className="flex flex-col gap-1 rounded-lg bg-eco-tint px-3 py-2.5">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+                {i + 1}
+              </span>
+              <span className="font-medium leading-snug">{step}</span>
+            </li>
+          ))}
+        </ol>
+
+        {status === "sent" ? (
+          <div role="status" className="mt-6 rounded-lg border p-6">
+            <h2 className="text-2xl text-foreground">Thanks, that's sent.</h2>
+            <p className="mt-2 text-muted-foreground">Leanne will be in touch about your quote.</p>
+            <Button asChild variant="secondary" className="mt-5">
+              <Link to="/">Back to home</Link>
+            </Button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+            <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
+            <fieldset>
+              <legend className={labelClass}>What needs cleaning?</legend>
+              <div className="flex flex-wrap gap-2">
+                {options.map((option) => (
+                  <label key={option.id} className="cursor-pointer">
+                    <input
+                      type="radio"
+                      name="service"
+                      value={option.id}
+                      checked={service === option.id}
+                      onChange={() => setService(option.id)}
+                      className="peer sr-only"
+                    />
+                    <span className="inline-flex min-h-11 items-center rounded-full border border-input px-3.5 py-2 text-[0.9375rem] text-foreground transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-1">
+                      {option.title}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div>
+              <label htmlFor="postcode" className={labelClass}>
+                Postcode
+              </label>
+              <Input id="postcode" name="postcode" autoComplete="postal-code" maxLength={10} className="max-w-[12rem] uppercase" />
+            </div>
+
+            <div>
+              <label htmlFor="name" className={labelClass}>
+                Name
+              </label>
+              <Input id="name" name="name" autoComplete="name" required maxLength={100} />
+            </div>
+
+            <div>
+              <label htmlFor="contact" className={labelClass}>
+                Phone or email
+              </label>
+              <Input id="contact" name="contact" autoComplete="tel" required maxLength={255} />
+            </div>
+
+            <div>
+              <label htmlFor="details" className={labelClass}>
+                Details <span className="font-normal text-muted-foreground">(optional)</span>
+              </label>
+              <Textarea id="details" name="details" maxLength={1000} placeholder="Size of the place, how often, any dates" />
+            </div>
+
+            {status === "error" && (
+              <p role="alert" className="rounded-md border border-destructive p-3 text-destructive">
+                Sorry, that didn't send. Please try again, or message on WhatsApp.
+              </p>
+            )}
+
+            <Button type="submit" size="lg" className="w-full sm:w-auto sm:min-w-56" disabled={status === "sending"}>
+              {status === "sending" ? "Sending…" : "Send"}
+            </Button>
+
+            <p>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">
+                Got photos? Send them on WhatsApp
+              </a>
+            </p>
+          </form>
+        )}
+
+        <section aria-label="Other ways to get in touch" className="mt-6 space-y-3 border-t pt-5">
+          <ul className="space-y-3 font-medium">
+            <li>
+              <a href={PHONE_HREF} className="inline-flex items-center gap-3 text-primary hover:underline">
+                <Phone className="h-5 w-5" aria-hidden="true" />
+                {WHATSAPP_DISPLAY_NUMBER}
+              </a>
+            </li>
+            <li>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-primary hover:underline">
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                WhatsApp
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-3 break-all text-primary hover:underline">
+                <Mail className="h-5 w-5 shrink-0" aria-hidden="true" />
+                {CONTACT_EMAIL}
+              </a>
+            </li>
+          </ul>
+          <p className="text-muted-foreground">Covering Haverfordwest, Milford Haven, Pembroke, Tenby, Narberth and nearby.</p>
+          <p className="text-sm text-muted-foreground">
+            Please give at least 24 hours' notice to cancel or rearrange. Cancellations with less than 24 hours' notice may
+            incur a fee.
+          </p>
+        </section>
+      </div>
+    </Layout>
+  );
+}
