@@ -296,9 +296,9 @@ const Index = () => {
           </div>
 
           <div className="mt-14 flex justify-center">
-            <Button variant="pillOutline" size="lg" className="h-auto min-h-12 py-3 whitespace-normal text-center" asChild>
+            <Button variant="pillOutline" size="lg" asChild>
               <Link to="/services">
-                View All Inclusions & Specifications
+                All Services
                 <ChevronRight className="w-4 h-4" />
               </Link>
             </Button>
