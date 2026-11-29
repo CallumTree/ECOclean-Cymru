@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 import { whatsappLink } from "@/lib/constants";
 import logo from "@/assets/logo-mark.png";
 
-// "Pricing" is intentionally left out of the nav (kept at /pricing for later re-enabling).
 const navigation = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services" },
@@ -39,8 +38,12 @@ export function Header() {
     >
       <nav className="container-wide mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 h-16 md:h-20">
         {/* Logo */}
-        <Link to="/" className="flex items-center">
-          <img src={logo} alt="ECOclean Cymru" className="h-12 md:h-14 w-auto" />
+        <Link to="/" className="group flex items-center">
+          <img
+            src={logo}
+            alt="ECOclean Cymru"
+            className="h-12 md:h-14 w-auto transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-105"
+          />
         </Link>
 
         {/* Desktop Navigation */}
@@ -91,7 +94,9 @@ export function Header() {
         {/* Mobile menu button */}
         <button
           type="button"
-          className="lg:hidden p-2 text-foreground"
+          className="lg:hidden p-2 -mr-2 text-foreground"
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileMenuOpen}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

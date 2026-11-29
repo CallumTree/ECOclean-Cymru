@@ -15,7 +15,7 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-muted hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        whatsapp: "bg-[#25D366] text-white hover:bg-[#20BD5A] shadow-sm hover:shadow-md",
+        whatsapp: "bg-[#25D366] text-eco-charcoal hover:bg-[#20BD5A] shadow-sm hover:shadow-md",
         gold: "bg-eco-gold text-foreground hover:bg-eco-gold-muted shadow-sm hover:shadow-md",
         pill: "rounded-full bg-primary text-primary-foreground hover:bg-eco-secondary uppercase text-xs tracking-wider font-semibold",
         pillOutline: "rounded-full border-2 border-primary bg-transparent text-primary hover:bg-primary hover:text-primary-foreground uppercase text-xs tracking-wider font-semibold",

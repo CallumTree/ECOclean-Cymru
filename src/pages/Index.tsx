@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Phone, ChevronRight, ArrowRight, Leaf, BadgeCheck, MapPin, Clock, HardHat } from "lucide-react";
+import { Phone, ChevronRight, ArrowRight, Leaf, BadgeCheck, MapPin, Clock, Sparkle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/Layout";
 import { whatsappLink } from "@/lib/constants";
@@ -8,6 +8,7 @@ import logo from "@/assets/logo-mark.png";
 import heroImg from "@/assets/hero-cleaning.jpg";
 import serviceDomestic from "@/assets/real-photos/bathroom-after.jpg";
 import serviceCommercial from "@/assets/real-photos/pub-bar.jpg";
+import serviceConstruction from "@/assets/real-photos/construction-site.jpg";
 import { beforeAfterPairs } from "@/lib/beforeAfterGallery";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 
@@ -56,9 +57,9 @@ const servicePillars = [
   {
     id: "construction-welfare",
     title: "Construction & Welfare",
-    icon: HardHat,
+    image: serviceConstruction,
     description:
-      "Dedicated cleaning operatives for scheduled site cabin, canteen, and welfare facility hygiene maintenance, plus multi-stage post-construction builder cleans and sparkle finishes ready for client handover. DBS checked, working towards CSCS accreditation.",
+      "Dedicated cleaning operatives for scheduled site cabin, canteen, and welfare facility hygiene maintenance, plus multi-stage post-construction builder cleans and sparkle finishes ready for client handover. DBS checked and fully insured.",
     cta: "See Construction & Welfare",
   },
 ];
@@ -141,8 +142,13 @@ const Index = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <span className="w-8 h-px bg-eco-gold/70" />
-              Pembrokeshire · Est. Local
+              <motion.span
+                className="w-8 h-px bg-eco-gold/70 origin-left"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
+              />
+              Pembrokeshire · Local &amp; Eco-Friendly
             </motion.span>
 
             <motion.h1
@@ -194,7 +200,7 @@ const Index = () => {
       <section className="bg-eco-dark py-5 border-y border-white/5">
         <div className="container-wide mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-center text-xs md:text-sm uppercase tracking-widest text-white/70 font-medium">
-            Eco-Friendly Products &nbsp;&bull;&nbsp; Reliable Local Cleaners &nbsp;&bull;&nbsp; DBS Checked &nbsp;&bull;&nbsp; Working Towards CSCS
+            Eco-Friendly Products &nbsp;&bull;&nbsp; Reliable Local Cleaners &nbsp;&bull;&nbsp; DBS Checked &nbsp;&bull;&nbsp; Fully Insured
           </p>
         </div>
       </section>
@@ -205,7 +211,20 @@ const Index = () => {
           <motion.div className="lg:col-span-5 lg:col-start-1" {...fadeInUp}>
             <span className="text-eco-gold text-xs tracking-[0.3em] uppercase">Our approach</span>
             <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-light text-foreground mt-4 leading-[1.05]">
-              Cleaning that actually feels <em className="italic text-primary">clean.</em>
+              A spotless finish,{" "}
+              <span className="relative inline-block">
+                <em className="italic text-primary">naturally.</em>
+                <motion.span
+                  aria-hidden="true"
+                  className="absolute -top-3 -right-5 text-eco-gold"
+                  initial={{ scale: 0, rotate: -90, opacity: 0 }}
+                  whileInView={{ scale: [0, 1.2, 0], rotate: [-90, 0, 90], opacity: [0, 1, 0] }}
+                  viewport={{ once: true, margin: "-120px" }}
+                  transition={{ duration: 1.1, delay: 0.6, ease: "easeInOut" }}
+                >
+                  <Sparkle className="w-6 h-6 fill-current" strokeWidth={1} />
+                </motion.span>
+              </span>
             </h2>
           </motion.div>
           <motion.div className="lg:col-span-6 lg:col-start-7 space-y-5 text-muted-foreground leading-relaxed text-lg" {...fadeInUp}>
@@ -213,7 +232,7 @@ const Index = () => {
               We're a small, accountable Pembrokeshire team who care about the finish. No corner-cutting, no rushed jobs, no chemical stink lingering after we leave.
             </p>
             <p>
-              Every clean is quoted honestly, competitively priced, and delivered with eco-friendly products as standard — the tougher jobs get the tougher tools when they need them.
+              Every clean is quoted honestly, competitively priced, and delivered with eco-friendly products as standard.
             </p>
             <Link to="/about" className="inline-flex items-center gap-2 text-primary font-medium mt-2 group">
               More about us
@@ -247,26 +266,13 @@ const Index = () => {
                 transition={{ duration: 0.6, delay: i * 0.1 }}
               >
                 <div className="relative overflow-hidden aspect-[4/3] bg-muted">
-                  {pillar.image ? (
-                    <>
-                      <img
-                        src={pillar.image}
-                        alt={pillar.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                    </>
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-eco-tint">
-                      {pillar.icon && (
-                        <pillar.icon
-                          className="w-16 h-16 text-primary transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"
-                          strokeWidth={1}
-                        />
-                      )}
-                    </div>
-                  )}
+                  <img
+                    src={pillar.image}
+                    alt={pillar.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                 </div>
 
                 <div className="p-6 flex flex-col flex-1">
@@ -290,7 +296,7 @@ const Index = () => {
           </div>
 
           <div className="mt-14 flex justify-center">
-            <Button variant="pillOutline" size="lg" asChild>
+            <Button variant="pillOutline" size="lg" className="h-auto min-h-12 py-3 whitespace-normal text-center" asChild>
               <Link to="/services">
                 View All Inclusions & Specifications
                 <ChevronRight className="w-4 h-4" />
@@ -413,11 +419,23 @@ const Index = () => {
                 transition={{ delay: index * 0.15 }}
               >
                 {index < steps.length - 1 && (
-                  <div className="hidden md:block absolute top-8 right-0 w-6 h-px bg-border" />
+                  <motion.div
+                    className="hidden md:block absolute top-8 right-0 w-6 h-px bg-eco-gold/60 origin-left"
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: index * 0.25 + 0.4 }}
+                  />
                 )}
-                <span className="font-display text-7xl md:text-8xl font-light text-eco-gold/30 leading-none">
+                <motion.span
+                  className="inline-block font-display text-7xl md:text-8xl font-light text-eco-gold/30 leading-none"
+                  initial={{ scale: 0.6, y: 20 }}
+                  whileInView={{ scale: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ type: "spring", stiffness: 260, damping: 14, delay: index * 0.25 }}
+                >
                   {step.number}
-                </span>
+                </motion.span>
                 <h3 className="font-display text-2xl font-light mt-3 mb-2 text-foreground">
                   {step.title}
                 </h3>

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Send, CheckCircle, Upload, X, ImageIcon, ChevronRight } from "lucide-react";
@@ -77,8 +78,9 @@ export default function Contact() {
     setPhotos((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const botcheck = (e.currentTarget.elements.namedItem("botcheck") as HTMLInputElement | null)?.checked ?? false;
 
     // Basic validation
     if (!formData.name.trim() || formData.name.length > 100) {
@@ -122,6 +124,8 @@ export default function Contact() {
     try {
       const payload = new FormData();
       payload.append("access_key", WEB3FORMS_ACCESS_KEY);
+      // Web3Forms rejects any submission where this hidden honeypot is ticked.
+      if (botcheck) payload.append("botcheck", "on");
       payload.append("subject", `New enquiry from ${formData.name} — ecocleancymru.com`);
       payload.append("from_name", "ECOclean Cymru website");
       payload.append("name", formData.name);
@@ -199,7 +203,13 @@ export default function Contact() {
             >
               {isSubmitted ? (
                 <div className="bg-card border border-border p-8 md:p-12 text-center">
-                  <CheckCircle className="w-14 h-14 text-primary mx-auto mb-6" strokeWidth={1.25} />
+                  <motion.div
+                    initial={{ scale: 0, rotate: -45 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 12 }}
+                  >
+                    <CheckCircle className="w-14 h-14 text-primary mx-auto mb-6" strokeWidth={1.25} />
+                  </motion.div>
                   <h2 className="font-heading text-2xl font-medium text-foreground mb-4">
                     Thank You!
                   </h2>
@@ -226,6 +236,7 @@ export default function Contact() {
                     Describe your project and add a few photos for the most accurate quote.
                   </p>
                   <form onSubmit={handleSubmit} className="space-y-6">
+                    <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                     <div className="grid sm:grid-cols-2 gap-6">
                       <div className="space-y-2">
                         <Label htmlFor="name">Name *</Label>
@@ -369,6 +380,10 @@ export default function Contact() {
                         </>
                       )}
                     </Button>
+                    <p className="text-xs text-muted-foreground">
+                      We only use your details to reply to this enquiry. See our{" "}
+                      <Link to="/privacy" className="text-primary underline underline-offset-4">privacy notice</Link>.
+                    </p>
                   </form>
                 </div>
               )}
