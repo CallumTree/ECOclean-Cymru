@@ -22,6 +22,17 @@ const steps = ["Send your details", "Leanne gets in touch", "You get a quote"];
 
 const labelClass = "mb-1.5 block font-medium text-foreground";
 
+const SEND_TIMEOUT_MS = 15000;
+
+type SendError = "offline" | "timeout" | "busy" | "failed";
+
+const sendErrorText: Record<SendError, string> = {
+  offline: "You're offline, so that didn't send. Your details are still here: send again once you're connected, or",
+  timeout: "That's taking too long to send. Your details are still here: try again, or",
+  busy: "Too many tries in a short time, so that didn't send. Wait a minute and try again, or",
+  failed: "Sorry, that didn't send. Your details are still here: try again, or",
+};
+
 type FieldErrors = { name?: string; contact?: string };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -49,6 +60,7 @@ export default function Quote() {
   const preselected = options.some((o) => o.id === params.get("service")) ? params.get("service")! : "";
   const [service, setService] = useState(preselected);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [sendError, setSendError] = useState<SendError>("failed");
   const thanksRef = useRef<HTMLHeadingElement>(null);
   const [errors, setErrors] = useState<FieldErrors>({});
 
@@ -58,6 +70,7 @@ export default function Quote() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === "sending") return;
     const form = new FormData(e.currentTarget);
     const name = String(form.get("name")).trim();
     const contact = String(form.get("contact")).trim();
@@ -85,14 +98,38 @@ export default function Quote() {
     payload.append("phone_or_email", contact);
     payload.append("message", String(form.get("details")).trim());
 
+    if (!navigator.onLine) {
+      setSendError("offline");
+      setStatus("error");
+      return;
+    }
+
     setStatus("sending");
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
     try {
-      const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body: payload });
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: payload,
+        signal: controller.signal,
+      });
+      if (response.status === 429) throw new Error("busy");
       const result = await response.json();
       if (!result.success) throw new Error(result.message);
       setStatus("sent");
-    } catch {
+    } catch (error) {
+      setSendError(
+        controller.signal.aborted
+          ? "timeout"
+          : !navigator.onLine
+            ? "offline"
+            : error instanceof Error && error.message === "busy"
+              ? "busy"
+              : "failed",
+      );
       setStatus("error");
+    } finally {
+      window.clearTimeout(timer);
     }
   };
 
@@ -204,7 +241,20 @@ export default function Quote() {
 
             {status === "error" && (
               <p role="alert" className="rounded-md border border-destructive p-3 text-destructive">
-                Sorry, that didn't send. Please try again, or message on WhatsApp.
+                {sendErrorText[sendError]}{" "}
+                <a href={PHONE_HREF} className="font-medium underline underline-offset-4">
+                  call {WHATSAPP_DISPLAY_NUMBER}
+                </a>{" "}
+                or{" "}
+                <a
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium underline underline-offset-4"
+                >
+                  message on WhatsApp
+                </a>
+                .
               </p>
             )}
 
