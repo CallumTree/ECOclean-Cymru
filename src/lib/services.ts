@@ -12,7 +12,7 @@ export const tabs: { id: ServiceTab; label: string; intro: string; note?: string
     id: "business",
     label: "Business and sites",
     intro: "Offices, shops, pubs and building sites.",
-    note: "Close links to the local building trade, so site rules, welfare standards and handover dates are already understood.",
+    note: "Close links to the local building trade, so the work follows site rules and handover dates.",
   },
   { id: "homes", label: "Homes and lets", intro: "Holiday lets, rentals and homes." },
 ];
@@ -28,7 +28,7 @@ export const services: Service[] = [
     id: "builders",
     tab: "business",
     title: "Builders and site cleans",
-    line: "Welfare units, builder cleans and handover cleans.",
+    line: "Welfare units, builder cleans and handover cleans. RAMS supplied before work starts.",
   },
   {
     id: "holiday-lets",

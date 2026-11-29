@@ -84,7 +84,8 @@ booking and no published pricing.
 
 ## Evidence on Hand
 
-- **Confirmed:** public liability insurance is in place. DBS checked.
+- **Confirmed:** public liability insurance is in place. DBS checked. RAMS
+  (risk assessments and method statements) supplied before site work starts.
 - **Not provided, so never state:** the insurance cover amount, any promise
   or guarantee with a time limit, and whether quotes are free.
 - **Not held:** CSCS. Do not mention it, including "working towards" wording.
