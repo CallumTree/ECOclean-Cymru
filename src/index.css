@@ -186,6 +186,16 @@
     animation: scroll 30s linear infinite;
   }
 
+  .scroll-banner:hover {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-banner {
+      animation: none;
+    }
+  }
+
   @keyframes scroll {
     0% {
       transform: translateX(0);

@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { PageTitle } from "@/components/PageTitle";
 import Index from "./pages/Index";
 import Services from "./pages/Services";
 import Pricing from "./pages/Pricing";
@@ -25,6 +26,7 @@ const App = () => (
       <MotionConfig reducedMotion="user">
         <BrowserRouter>
           <ScrollToTop />
+          <PageTitle />
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/services" element={<Services />} />

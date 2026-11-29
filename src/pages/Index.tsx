@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Phone, ChevronRight, ArrowRight, Leaf, BadgeCheck, MapPin, Clock } from "lucide-react";
+import { Phone, ChevronRight, ArrowRight, Leaf, BadgeCheck, MapPin, Clock, Sparkle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/Layout";
 import { whatsappLink } from "@/lib/constants";
@@ -142,7 +142,12 @@ const Index = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <span className="w-8 h-px bg-eco-gold/70" />
+              <motion.span
+                className="w-8 h-px bg-eco-gold/70 origin-left"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
+              />
               Pembrokeshire · Est. Local
             </motion.span>
 
@@ -206,7 +211,20 @@ const Index = () => {
           <motion.div className="lg:col-span-5 lg:col-start-1" {...fadeInUp}>
             <span className="text-eco-gold text-xs tracking-[0.3em] uppercase">Our approach</span>
             <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-light text-foreground mt-4 leading-[1.05]">
-              Cleaning that actually feels <em className="italic text-primary">clean.</em>
+              Cleaning that actually feels{" "}
+              <span className="relative inline-block">
+                <em className="italic text-primary">clean.</em>
+                <motion.span
+                  aria-hidden="true"
+                  className="absolute -top-3 -right-5 text-eco-gold"
+                  initial={{ scale: 0, rotate: -90, opacity: 0 }}
+                  whileInView={{ scale: [0, 1.2, 0], rotate: [-90, 0, 90], opacity: [0, 1, 0] }}
+                  viewport={{ once: true, margin: "-120px" }}
+                  transition={{ duration: 1.1, delay: 0.6, ease: "easeInOut" }}
+                >
+                  <Sparkle className="w-6 h-6 fill-current" strokeWidth={1} />
+                </motion.span>
+              </span>
             </h2>
           </motion.div>
           <motion.div className="lg:col-span-6 lg:col-start-7 space-y-5 text-muted-foreground leading-relaxed text-lg" {...fadeInUp}>
@@ -278,7 +296,7 @@ const Index = () => {
           </div>
 
           <div className="mt-14 flex justify-center">
-            <Button variant="pillOutline" size="lg" asChild>
+            <Button variant="pillOutline" size="lg" className="h-auto min-h-12 py-3 whitespace-normal text-center" asChild>
               <Link to="/services">
                 View All Inclusions & Specifications
                 <ChevronRight className="w-4 h-4" />
@@ -401,11 +419,23 @@ const Index = () => {
                 transition={{ delay: index * 0.15 }}
               >
                 {index < steps.length - 1 && (
-                  <div className="hidden md:block absolute top-8 right-0 w-6 h-px bg-border" />
+                  <motion.div
+                    className="hidden md:block absolute top-8 right-0 w-6 h-px bg-eco-gold/60 origin-left"
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: index * 0.25 + 0.4 }}
+                  />
                 )}
-                <span className="font-display text-7xl md:text-8xl font-light text-eco-gold/30 leading-none">
+                <motion.span
+                  className="inline-block font-display text-7xl md:text-8xl font-light text-eco-gold/30 leading-none"
+                  initial={{ scale: 0.6, y: 20 }}
+                  whileInView={{ scale: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ type: "spring", stiffness: 260, damping: 14, delay: index * 0.25 }}
+                >
                   {step.number}
-                </span>
+                </motion.span>
                 <h3 className="font-display text-2xl font-light mt-3 mb-2 text-foreground">
                   {step.title}
                 </h3>
