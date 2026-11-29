@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Layout } from "@/components/Layout";
 import { services, tabs, type ServiceTab } from "@/lib/services";
+import ecoFlatlay from "@/assets/stock/eco-flatlay.jpg";
 
 const legacyHashes: Record<string, ServiceTab> = {
   "#commercial": "business",
@@ -24,10 +25,24 @@ export default function Services() {
 
   return (
     <Layout>
-      <div className="container-site py-8 md:py-14">
-        <h1 className="text-4xl text-foreground md:text-5xl">Services</h1>
+      <section className="relative overflow-hidden bg-eco-charcoal">
+        <img
+          src={ecoFlatlay}
+          alt=""
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-eco-charcoal/70" />
+        <div className="container-site relative py-10 md:py-16">
+          <h1 className="text-4xl text-white md:text-5xl">Services</h1>
+        </div>
+      </section>
 
-        <nav aria-label="Service type" className="relative mt-5 grid grid-cols-2 rounded-lg border bg-muted p-1">
+      <div className="container-site pb-8 pt-6 md:pb-14 md:pt-8">
+
+        <nav aria-label="Service type" className="relative grid grid-cols-2 rounded-lg border bg-muted p-1">
           <span
             aria-hidden="true"
             className="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-md bg-background shadow-sm transition-transform duration-[250ms] ease-out-expo motion-reduce:transition-none"

@@ -3,12 +3,17 @@ import { Check, ChevronRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/Layout";
 import { whatsappLink } from "@/lib/constants";
-import { tabs } from "@/lib/services";
+import { tabs, type ServiceTab } from "@/lib/services";
 import { useWipeIn } from "@/hooks/useWipeIn";
 import ovenBefore from "@/assets/real-photos/oven-before.jpg";
 import ovenAfter from "@/assets/real-photos/oven-after.jpg";
 import pubBar from "@/assets/real-photos/pub-bar.jpg";
 import bathroomAfter from "@/assets/real-photos/bathroom-after.jpg";
+import heroKitchen from "@/assets/stock/hero-kitchen.jpg";
+import buildingSite from "@/assets/stock/building-site.jpg";
+import holidayLet from "@/assets/stock/holiday-let.jpg";
+
+const tabImages: Record<ServiceTab, string> = { business: buildingSite, homes: holidayLet };
 
 const photos: Photo[] = [
   { src: ovenBefore, alt: "Oven interior before cleaning, covered in burnt-on grease", label: "Before" },
@@ -44,8 +49,20 @@ function PhotoTile({ photo }: { photo: Photo }) {
 export default function Index() {
   return (
     <Layout>
-      <section className="bg-eco-tint">
-        <div className="container-site py-10 md:py-20">
+      <section className="relative overflow-hidden bg-eco-tint">
+        <img
+          src={heroKitchen}
+          alt=""
+          width={1600}
+          height={1066}
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover object-[75%_center]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-eco-tint/80 md:bg-transparent md:bg-gradient-to-r md:from-eco-tint md:from-45% md:via-eco-tint/85 md:via-60% md:to-eco-tint/0"
+        />
+        <div className="container-site relative py-10 md:py-28">
           <h1 className="text-[2.5rem] leading-[1.05] text-foreground md:text-6xl">Cleaning in Pembrokeshire.</h1>
           <p className="mt-3 text-lg text-muted-foreground md:text-xl">Businesses, holiday lets and homes.</p>
 
@@ -77,13 +94,21 @@ export default function Index() {
           <Link
             key={tab.id}
             to={`/services/${tab.id}`}
-            className="group flex items-center justify-between gap-4 rounded-lg border bg-background p-5 transition-colors hover:border-primary"
+            className="group flex overflow-hidden rounded-lg border bg-background transition-colors hover:border-primary sm:flex-col"
           >
-            <span>
-              <span className="block font-heading text-xl font-medium text-foreground">{tab.label}</span>
-              <span className="mt-1 block text-muted-foreground">{tab.intro}</span>
+            <img
+              src={tabImages[tab.id]}
+              alt=""
+              loading="lazy"
+              className="w-28 shrink-0 object-cover sm:aspect-[16/9] sm:w-full"
+            />
+            <span className="flex flex-1 items-center justify-between gap-4 p-5">
+              <span>
+                <span className="block font-heading text-xl font-medium text-foreground">{tab.label}</span>
+                <span className="mt-1 block text-muted-foreground">{tab.intro}</span>
+              </span>
+              <ChevronRight className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
             </span>
-            <ChevronRight className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
           </Link>
         ))}
       </section>

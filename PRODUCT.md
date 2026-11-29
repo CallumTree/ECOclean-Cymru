@@ -91,6 +91,9 @@ booking and no published pricing.
 - **Not held:** CSCS. Do not mention it, including "working towards" wording.
 - **Real job photos:** oven before and after, a pub bar and a bathroom, in
   `src/assets/real-photos/`. No photo of Leanne has been supplied.
+- **Stock photos:** the header and service-tile photos in `src/assets/stock/`
+  are stock, not ECOclean jobs. Use them only as atmosphere; never caption or
+  present them as real work, and replace them when real photos exist.
 - **Missing:** no customer reviews, testimonials, case studies, client logos
   or accreditation badges. Add a reviews section only once real Google
   reviews exist. Never invent any of these.
