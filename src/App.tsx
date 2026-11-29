@@ -1,45 +1,28 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { MotionConfig } from "framer-motion";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ScrollToTop } from "@/components/ScrollToTop";
-import { PageTitle } from "@/components/PageTitle";
+import { Seo } from "@/components/Seo";
 import Index from "./pages/Index";
-import Services from "./pages/Services";
-import FAQs from "./pages/FAQs";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
+import Services, { ServicesRedirect } from "./pages/Services";
+import Quote from "./pages/Quote";
 import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
 
-const queryClient = new QueryClient();
-
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      {/* reducedMotion="user" makes every framer-motion animation on the
-          site respect the OS-level prefers-reduced-motion setting. */}
-      <MotionConfig reducedMotion="user">
-        <BrowserRouter>
-          <ScrollToTop />
-          <PageTitle />
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/faqs" element={<FAQs />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/privacy" element={<Privacy />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </MotionConfig>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <BrowserRouter>
+    <ScrollToTop />
+    <Seo />
+    <Routes>
+      <Route path="/" element={<Index />} />
+      <Route path="/services" element={<ServicesRedirect />} />
+      <Route path="/services/:tab" element={<Services />} />
+      <Route path="/quote" element={<Quote />} />
+      <Route path="/privacy" element={<Privacy />} />
+      <Route path="/contact" element={<Navigate to="/quote" replace />} />
+      <Route path="/about" element={<Navigate to="/" replace />} />
+      <Route path="/faqs" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  </BrowserRouter>
 );
 
 export default App;

@@ -1,45 +1,25 @@
-import { useLocation, Link } from "react-router-dom";
-import { useEffect } from "react";
-import { ChevronRight } from "lucide-react";
-import { Layout } from "@/components/Layout";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Layout } from "@/components/Layout";
+import { Accent } from "@/components/Accent";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
+export default function NotFound() {
   return (
     <Layout>
-      <section className="bg-eco-charcoal py-24 md:py-32">
-        <div className="container-wide mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-eco-gold text-xs tracking-[0.3em] uppercase">404</span>
-          <h1 className="font-display text-5xl md:text-6xl font-light text-white mt-4 mb-6 leading-[0.95]">
-            Page not found.
-          </h1>
-          <p className="text-white/70 text-lg mb-10 max-w-xl mx-auto">
-            That page doesn't exist or may have moved. Let's get you back on track.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Button size="lg" variant="pill" asChild>
-              <Link to="/">
-                Return Home
-                <ChevronRight className="w-4 h-4" />
-              </Link>
-            </Button>
-            <Button size="lg" variant="pillOutline" className="!border-white/40 !text-white hover:!bg-white hover:!text-eco-charcoal" asChild>
-              <Link to="/contact">
-                Get a Quote
-                <ChevronRight className="w-4 h-4" />
-              </Link>
-            </Button>
-          </div>
+      <div className="container-site py-16 md:py-24">
+        <h1 className="text-4xl text-foreground md:text-5xl">
+          Page <Accent>not found</Accent>
+        </h1>
+        <p className="mt-3 text-lg text-muted-foreground">That page doesn't exist or has moved.</p>
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <Button asChild size="lg">
+            <Link to="/quote">Get a quote</Link>
+          </Button>
+          <Button asChild size="lg" variant="secondary">
+            <Link to="/">Home</Link>
+          </Button>
         </div>
-      </section>
+      </div>
     </Layout>
   );
-};
-
-export default NotFound;
+}

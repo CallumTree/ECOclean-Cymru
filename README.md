@@ -1,8 +1,8 @@
 # ECOclean Cymru
 
-Website for ECOclean Cymru Ltd, eco-friendly cleaning across Pembrokeshire.
+Website for ECOclean Cymru (ECC Cleaning Services Ltd), cleaning across Pembrokeshire.
 
-Built with Vite, React, TypeScript, Tailwind CSS and shadcn/ui. Hosted on Vercel.
+Built with Vite, React, TypeScript and Tailwind CSS. Hosted on Cloudflare (Workers static assets, see `wrangler.jsonc`).
 
 ## Develop
 
@@ -17,4 +17,6 @@ bun run dev
 bun run build
 ```
 
-Contact-form enquiries are delivered by Web3Forms; the access key and contact details live in `src/lib/constants.ts`.
+The build also writes one HTML file per page (e.g. `dist/quote.html`) with that page's title, canonical and social tags. Page titles and descriptions live in `src/lib/seo.ts`, services in `src/lib/services.ts`, and contact and company details in `src/lib/constants.ts`.
+
+Quote-form enquiries are delivered by Web3Forms (free plan, no attachments).
