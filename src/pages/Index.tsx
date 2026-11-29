@@ -61,7 +61,7 @@ export default function Index() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-eco-tint/80 md:bg-transparent md:bg-gradient-to-r md:from-eco-tint md:from-45% md:via-eco-tint/85 md:via-60% md:to-eco-tint/0"
+          className="absolute inset-0 bg-eco-tint/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-eco-tint lg:from-50% lg:via-eco-tint/85 lg:via-65% lg:to-eco-tint/0"
         />
         <div className="container-site relative py-10 md:py-28">
           <h1 className="text-[2.5rem] leading-[1.05] text-foreground md:text-6xl">
@@ -103,14 +103,14 @@ export default function Index() {
               src={tabImages[tab.id]}
               alt=""
               loading="lazy"
-              className="w-28 shrink-0 object-cover sm:aspect-[16/9] sm:w-full"
+              className="w-24 shrink-0 object-cover sm:aspect-[16/9] sm:w-full"
             />
-            <span className="flex flex-1 items-center justify-between gap-4 p-5">
+            <span className="flex flex-1 items-center justify-between gap-4 p-5 sm:items-start">
               <span>
                 <span className="block font-heading text-xl font-semibold tracking-[-0.01em] text-foreground">{tab.label}</span>
                 <span className="mt-1 block text-muted-foreground">{tab.intro}</span>
               </span>
-              <ChevronRight className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+              <ChevronRight className="h-5 w-5 shrink-0 self-center text-primary" aria-hidden="true" />
             </span>
           </Link>
         ))}
