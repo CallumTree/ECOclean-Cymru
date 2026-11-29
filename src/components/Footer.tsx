@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="border-t bg-muted">
       <div className="container-site space-y-4 py-8 text-sm text-muted-foreground">
-        <p className="max-w-3xl leading-relaxed">
+        <p className="max-w-xl leading-relaxed">
           {COMPANY.tradingName} is a trading name of {COMPANY.legalName}. Registered in {COMPANY.registeredIn}, company no.{" "}
           {COMPANY.number}. Registered office: {COMPANY.registeredOffice}.
         </p>

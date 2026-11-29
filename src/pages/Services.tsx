@@ -54,7 +54,7 @@ export default function Services() {
               to={`/services/${t.id}`}
               aria-current={t.id === current.id ? "page" : undefined}
               className={cn(
-                "relative flex h-11 items-center justify-center rounded-md px-2 text-center text-[0.95rem] font-medium transition-colors",
+                "relative flex h-11 items-center justify-center rounded-md px-2 text-center text-ui font-medium transition-colors",
                 t.id === current.id ? "text-primary" : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -75,7 +75,7 @@ export default function Services() {
                   className="group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-eco-tint"
                 >
                   <span>
-                    <span className="block font-heading text-xl font-medium text-foreground">{service.title}</span>
+                    <span className="block font-heading text-xl font-semibold tracking-[-0.01em] text-foreground">{service.title}</span>
                     <span className="mt-1 block text-muted-foreground">{service.line}</span>
                   </span>
                   <span className="flex shrink-0 items-center gap-1 font-medium text-primary">

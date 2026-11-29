@@ -78,7 +78,7 @@ export default function Index() {
             </Button>
           </div>
 
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem] font-medium text-foreground">
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-ui font-medium text-foreground">
             {["Fully insured", "DBS checked", "Same cleaner every time"].map((item) => (
               <li key={item} className="flex items-center gap-1.5 whitespace-nowrap">
                 <Check className="h-4 w-4 text-primary" strokeWidth={2.5} aria-hidden="true" />
@@ -104,7 +104,7 @@ export default function Index() {
             />
             <span className="flex flex-1 items-center justify-between gap-4 p-5">
               <span>
-                <span className="block font-heading text-xl font-medium text-foreground">{tab.label}</span>
+                <span className="block font-heading text-xl font-semibold tracking-[-0.01em] text-foreground">{tab.label}</span>
                 <span className="mt-1 block text-muted-foreground">{tab.intro}</span>
               </span>
               <ChevronRight className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />

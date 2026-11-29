@@ -37,7 +37,7 @@ function contactError(value: string) {
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="mt-1.5 text-[0.9375rem] font-medium text-destructive">
+    <p id={id} className="mt-1.5 text-ui font-medium text-destructive">
       {message}
     </p>
   );
@@ -140,7 +140,7 @@ export default function Quote() {
                     />
                     <span
                       className={cn(
-                        "inline-flex min-h-11 items-center rounded-full border border-input px-3.5 py-2 text-[0.9375rem] text-foreground transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-1",
+                        "inline-flex min-h-11 items-center rounded-full border border-input px-3.5 py-2 text-ui text-foreground transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-1",
                         option.id === preselected && "carried-over",
                       )}
                     >

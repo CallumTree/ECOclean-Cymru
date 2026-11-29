@@ -51,7 +51,7 @@ const sections = [
 export default function Privacy() {
   return (
     <Layout>
-      <div className="container-site max-w-3xl py-8 md:py-14">
+      <div className="container-site max-w-2xl py-8 md:py-14">
         <h1 className="text-4xl text-foreground md:text-5xl">Privacy notice</h1>
         <p className="mt-2 text-muted-foreground">Last updated November 2026</p>
 

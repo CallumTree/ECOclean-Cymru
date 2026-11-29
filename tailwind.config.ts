@@ -5,8 +5,11 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        heading: ["Fraunces", "Georgia", "serif"],
-        body: ["Inter", "system-ui", "sans-serif"],
+        heading: ['"Schibsted Grotesk Variable"', "system-ui", "sans-serif"],
+        body: ['"Schibsted Grotesk Variable"', "system-ui", "sans-serif"],
+      },
+      fontSize: {
+        ui: ["0.9375rem", { lineHeight: "1.4" }],
       },
       colors: {
         border: "hsl(var(--border))",
