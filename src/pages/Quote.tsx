@@ -150,7 +150,12 @@ export default function Quote() {
               </p>
             )}
 
-            <Button type="submit" size="lg" className="w-full sm:w-auto sm:min-w-56" disabled={status === "sending"}>
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full disabled:opacity-100 sm:w-auto sm:min-w-56"
+              disabled={status === "sending"}
+            >
               {status === "sending" ? (
                 <>
                   <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden="true" />

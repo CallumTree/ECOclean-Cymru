@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 
-const EASE_OUT_EXPO = "cubic-bezier(0.16, 1, 0.3, 1)";
+// Gentler than ease-out-expo so the edge visibly travels instead of snapping.
+const STROKE = "cubic-bezier(0.25, 1, 0.5, 1)";
 
 // Wipes the element in from the left the first time half of it is on screen.
 // Content stays visible if scripts or IntersectionObserver are missing, and an
@@ -31,8 +32,16 @@ export function useWipeIn<T extends HTMLElement>() {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        reset();
-        el.animate([hidden, shown], { duration: reduced ? 300 : 700, easing: EASE_OUT_EXPO });
+        // Wait (briefly) for the photo so the wipe never reveals an empty tile.
+        const img = el.querySelector("img");
+        const ready = Promise.race([
+          img ? img.decode().catch(() => undefined) : Promise.resolve(),
+          new Promise((resolve) => setTimeout(resolve, 1500)),
+        ]);
+        ready.then(() => {
+          reset();
+          el.animate([hidden, shown], { duration: reduced ? 300 : 600, easing: STROKE });
+        });
       },
       { threshold: 0.5 },
     );

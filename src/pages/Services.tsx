@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -19,10 +18,6 @@ export function ServicesRedirect() {
 
 export default function Services() {
   const { tab } = useParams();
-  const firstTab = useRef(tab);
-  const switched = useRef(false);
-  if (tab !== firstTab.current) switched.current = true;
-
   const current = tabs.find((t) => t.id === tab);
   if (!current) return <Navigate to="/services/business" replace />;
   const index = tabs.indexOf(current);
@@ -53,31 +48,29 @@ export default function Services() {
           ))}
         </nav>
 
-        <div key={current.id} className={cn(switched.current && "fade-in")}>
-          {current.note && <p className="mt-5 max-w-2xl text-muted-foreground">{current.note}</p>}
+        {current.note && <p className="mt-5 max-w-2xl text-muted-foreground">{current.note}</p>}
 
-          <ul className="mt-5 divide-y rounded-lg border">
-            {services
-              .filter((s) => s.tab === current.id)
-              .map((service) => (
-                <li key={service.id}>
-                  <Link
-                    to={`/quote?service=${service.id}`}
-                    className="group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-eco-tint"
-                  >
-                    <span>
-                      <span className="block font-heading text-xl font-medium text-foreground">{service.title}</span>
-                      <span className="mt-1 block text-muted-foreground">{service.line}</span>
-                    </span>
-                    <span className="flex shrink-0 items-center gap-1 font-medium text-primary">
-                      <span className="sr-only sm:not-sr-only">Get a quote</span>
-                      <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-          </ul>
-        </div>
+        <ul className="mt-5 divide-y rounded-lg border">
+          {services
+            .filter((s) => s.tab === current.id)
+            .map((service) => (
+              <li key={service.id}>
+                <Link
+                  to={`/quote?service=${service.id}`}
+                  className="group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-eco-tint"
+                >
+                  <span>
+                    <span className="block font-heading text-xl font-medium text-foreground">{service.title}</span>
+                    <span className="mt-1 block text-muted-foreground">{service.line}</span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-1 font-medium text-primary">
+                    <span className="sr-only sm:not-sr-only">Get a quote</span>
+                    <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+        </ul>
       </div>
     </Layout>
   );

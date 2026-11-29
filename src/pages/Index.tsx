@@ -24,7 +24,13 @@ function PhotoTile({ photo }: { photo: Photo }) {
   return (
     <li className="overflow-hidden rounded-md bg-muted">
       <div ref={photo.wipe ? wipeRef : undefined} className="relative">
-        <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-square w-full object-cover" />
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          // A fully clipped image never counts as visible, so a lazy one would never load.
+          loading={photo.wipe ? "eager" : "lazy"}
+          className="aspect-square w-full object-cover"
+        />
         {photo.label && (
           <span className="absolute left-2 top-2 rounded bg-eco-charcoal/85 px-2 py-0.5 text-sm font-medium text-white">
             {photo.label}
