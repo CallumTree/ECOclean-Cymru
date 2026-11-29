@@ -59,7 +59,7 @@ const servicePillars = [
     title: "Construction & Welfare",
     image: serviceConstruction,
     description:
-      "Dedicated cleaning operatives for scheduled site cabin, canteen, and welfare facility hygiene maintenance, plus multi-stage post-construction builder cleans and sparkle finishes ready for client handover. DBS checked, working towards CSCS accreditation.",
+      "Dedicated cleaning operatives for scheduled site cabin, canteen, and welfare facility hygiene maintenance, plus multi-stage post-construction builder cleans and sparkle finishes ready for client handover. DBS checked and fully insured.",
     cta: "See Construction & Welfare",
   },
 ];
@@ -148,7 +148,7 @@ const Index = () => {
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
               />
-              Pembrokeshire · Est. Local
+              Pembrokeshire · Local &amp; Eco-Friendly
             </motion.span>
 
             <motion.h1
@@ -200,7 +200,7 @@ const Index = () => {
       <section className="bg-eco-dark py-5 border-y border-white/5">
         <div className="container-wide mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-center text-xs md:text-sm uppercase tracking-widest text-white/70 font-medium">
-            Eco-Friendly Products &nbsp;&bull;&nbsp; Reliable Local Cleaners &nbsp;&bull;&nbsp; DBS Checked &nbsp;&bull;&nbsp; Working Towards CSCS
+            Eco-Friendly Products &nbsp;&bull;&nbsp; Reliable Local Cleaners &nbsp;&bull;&nbsp; DBS Checked &nbsp;&bull;&nbsp; Fully Insured
           </p>
         </div>
       </section>
@@ -211,9 +211,9 @@ const Index = () => {
           <motion.div className="lg:col-span-5 lg:col-start-1" {...fadeInUp}>
             <span className="text-eco-gold text-xs tracking-[0.3em] uppercase">Our approach</span>
             <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-light text-foreground mt-4 leading-[1.05]">
-              Cleaning that actually feels{" "}
+              A spotless finish,{" "}
               <span className="relative inline-block">
-                <em className="italic text-primary">clean.</em>
+                <em className="italic text-primary">naturally.</em>
                 <motion.span
                   aria-hidden="true"
                   className="absolute -top-3 -right-5 text-eco-gold"
@@ -232,7 +232,7 @@ const Index = () => {
               We're a small, accountable Pembrokeshire team who care about the finish. No corner-cutting, no rushed jobs, no chemical stink lingering after we leave.
             </p>
             <p>
-              Every clean is quoted honestly, competitively priced, and delivered with eco-friendly products as standard — the tougher jobs get the tougher tools when they need them.
+              Every clean is quoted honestly, competitively priced, and delivered with eco-friendly products as standard.
             </p>
             <Link to="/about" className="inline-flex items-center gap-2 text-primary font-medium mt-2 group">
               More about us

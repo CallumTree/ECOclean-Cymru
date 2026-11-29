@@ -9,7 +9,7 @@ const titles: Record<string, string> = {
   "/faqs": `FAQs | ${SITE}`,
   "/about": `About Us | ${SITE}`,
   "/contact": `Get a Free Quote | ${SITE}`,
-  "/pricing": `Instant Estimate | ${SITE}`,
+  "/privacy": `Privacy Notice | ${SITE}`,
 };
 
 export function PageTitle() {

@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 import { whatsappLink } from "@/lib/constants";
 import logo from "@/assets/logo-mark.png";
 
-// "Pricing" is intentionally left out of the nav (kept at /pricing for later re-enabling).
 const navigation = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services" },

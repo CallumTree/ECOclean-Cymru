@@ -156,12 +156,12 @@ const servicePillars: ServicePillar[] = [
   {
     id: "construction-welfare",
     pillarTitle: "Construction & Welfare",
-    pillarDescription: "DBS-checked cleaning teams, working towards CSCS accreditation, covering site welfare units and post-build handover cleans.",
+    pillarDescription: "DBS-checked cleaning teams covering site welfare units and post-build handover cleans.",
     services: [
       {
         title: "Construction Site Welfare Facility Cleans",
         summary: "Scheduled hygiene cleaning for site cabins, canteens and welfare facilities by DBS-checked crew.",
-        description: "Scheduled cleaning for site cabins, canteens, drying rooms and welfare units, carried out by DBS-checked operatives working towards CSCS accreditation and following site safety protocols.",
+        description: "Scheduled cleaning for site cabins, canteens, drying rooms and welfare units, carried out by DBS-checked operatives following site safety protocols.",
         included: [
           "Scheduled weekly, bi-weekly or daily rotations",
           "Canteen and mess room cleaned",
@@ -169,7 +169,7 @@ const servicePillars: ServicePillar[] = [
           "Welfare toilets and shower blocks cleaned and restocked",
           "High-touch point disinfection",
           "Site office cleaning",
-          "Crew in full site PPE, working towards CSCS accreditation",
+          "Crew in full site PPE",
         ],
         excluded: [
           "Hazardous waste or asbestos removal",

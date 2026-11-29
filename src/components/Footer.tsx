@@ -3,7 +3,6 @@ import { Phone, Mail, MapPin } from "lucide-react";
 import { CONTACT_EMAIL, WHATSAPP_DISPLAY_NUMBER } from "@/lib/constants";
 import logo from "@/assets/logo-mark.png";
 
-// "Pricing" is intentionally left out of the nav (kept at /pricing for later re-enabling).
 const quickLinks = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services" },
@@ -19,7 +18,7 @@ export function Footer() {
       <div className="bg-primary/95 border-b border-white/10">
         <div className="container-wide mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <p className="text-center text-xs md:text-sm uppercase tracking-widest text-white/90 font-medium">
-            Fully Insured &nbsp;&bull;&nbsp; Eco-Friendly Cleaning &nbsp;&bull;&nbsp; DBS Checked &nbsp;&bull;&nbsp; Working Towards CSCS &nbsp;&bull;&nbsp; Pembrokeshire Local
+            Fully Insured &nbsp;&bull;&nbsp; Eco-Friendly Cleaning &nbsp;&bull;&nbsp; DBS Checked &nbsp;&bull;&nbsp; Pembrokeshire Local
           </p>
         </div>
       </div>
@@ -107,7 +106,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-white/70 text-sm">
               <li>Eco-Friendly Products</li>
               <li>DBS Checked Cleaners</li>
-              <li>Working Towards CSCS Accreditation</li>
+              <li>Fully Insured</li>
               <li>Transparent Free Quotes</li>
               <li>Pembrokeshire Local Team</li>
             </ul>
@@ -121,7 +120,10 @@ export function Footer() {
               © {new Date().getFullYear()} ECOclean Cymru Ltd. All rights reserved.
             </p>
             <p className="text-white/50 text-sm">
-              Serving Pembrokeshire, Wales
+              Serving Pembrokeshire, Wales &nbsp;&bull;&nbsp;{" "}
+              <Link to="/privacy" className="hover:text-white transition-colors underline underline-offset-4">
+                Privacy
+              </Link>
             </p>
           </div>
         </div>

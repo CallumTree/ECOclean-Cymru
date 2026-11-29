@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Send, CheckCircle, Upload, X, ImageIcon, ChevronRight } from "lucide-react";
@@ -379,6 +380,10 @@ export default function Contact() {
                         </>
                       )}
                     </Button>
+                    <p className="text-xs text-muted-foreground">
+                      We only use your details to reply to this enquiry. See our{" "}
+                      <Link to="/privacy" className="text-primary underline underline-offset-4">privacy notice</Link>.
+                    </p>
                   </form>
                 </div>
               )}
