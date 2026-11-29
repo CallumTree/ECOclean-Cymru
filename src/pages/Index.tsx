@@ -23,7 +23,7 @@ function PhotoTile({ photo }: { photo: Photo }) {
   const wipeRef = useWipeIn<HTMLDivElement>();
   return (
     <li className="overflow-hidden rounded-md bg-muted">
-      <div ref={photo.wipe ? wipeRef : undefined} className="relative">
+      <div ref={photo.wipe ? wipeRef : undefined} data-wipe={photo.wipe || undefined} className="relative">
         <img
           src={photo.src}
           alt={photo.alt}

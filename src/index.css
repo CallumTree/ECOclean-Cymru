@@ -39,6 +39,29 @@
     @apply bg-background text-foreground font-body antialiased;
   }
 
+  ::selection {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  input,
+  textarea {
+    caret-color: hsl(var(--primary));
+  }
+
+  a:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+
+  @media print {
+    /* The wipe-in hides its photo until scrolled to, which never happens on paper. */
+    [data-wipe] {
+      clip-path: none !important;
+      opacity: 1 !important;
+    }
+  }
+
   h1,
   h2,
   h3 {

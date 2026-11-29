@@ -21,12 +21,35 @@ const steps = ["Send your details", "Leanne gets in touch", "You get a quote"];
 
 const labelClass = "mb-1.5 block font-medium text-foreground";
 
+type FieldErrors = { name?: string; contact?: string };
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function contactError(value: string) {
+  if (!value) return "Enter a phone number or email so Leanne can reply.";
+  const digits = value.replace(/\D/g, "").length;
+  const looksLikePhone = /^[+\d\s().-]+$/.test(value) && digits >= 10 && digits <= 15;
+  if (!EMAIL.test(value) && !looksLikePhone) {
+    return "That doesn't look like a phone number or email. Check it so Leanne can reply.";
+  }
+}
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} className="mt-1.5 text-[0.9375rem] font-medium text-destructive">
+      {message}
+    </p>
+  );
+}
+
 export default function Quote() {
   const [params] = useSearchParams();
   const preselected = options.some((o) => o.id === params.get("service")) ? params.get("service")! : "";
   const [service, setService] = useState(preselected);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const thanksRef = useRef<HTMLHeadingElement>(null);
+  const [errors, setErrors] = useState<FieldErrors>({});
 
   useEffect(() => {
     if (status === "sent") thanksRef.current?.focus();
@@ -36,6 +59,18 @@ export default function Quote() {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const name = String(form.get("name")).trim();
+    const contact = String(form.get("contact")).trim();
+
+    const found: FieldErrors = {
+      name: name ? undefined : "Enter your name.",
+      contact: contactError(contact),
+    };
+    setErrors(found);
+    const firstInvalid = (["name", "contact"] as const).find((field) => found[field]);
+    if (firstInvalid) {
+      document.getElementById(firstInvalid)?.focus();
+      return;
+    }
 
     const payload = new FormData();
     payload.append("access_key", WEB3FORMS_ACCESS_KEY);
@@ -44,9 +79,9 @@ export default function Quote() {
     payload.append("subject", `New enquiry from ${name} — ecocleancymru.com`);
     payload.append("from_name", "ECOclean Cymru website");
     payload.append("service", options.find((o) => o.id === service)?.title ?? "Not specified");
-    payload.append("postcode", String(form.get("postcode")).trim());
+    payload.append("postcode", String(form.get("postcode")).trim().toUpperCase());
     payload.append("name", name);
-    payload.append("phone_or_email", String(form.get("contact")).trim());
+    payload.append("phone_or_email", contact);
     payload.append("message", String(form.get("details")).trim());
 
     setStatus("sending");
@@ -87,7 +122,7 @@ export default function Quote() {
             </Button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+          <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
             <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
             <fieldset>
@@ -127,14 +162,34 @@ export default function Quote() {
               <label htmlFor="name" className={labelClass}>
                 Name
               </label>
-              <Input id="name" name="name" autoComplete="name" required maxLength={100} />
+              <Input
+                id="name"
+                name="name"
+                autoComplete="name"
+                required
+                maxLength={100}
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? "name-error" : undefined}
+                onInput={() => errors.name && setErrors((prev) => ({ ...prev, name: undefined }))}
+              />
+              <FieldError id="name-error" message={errors.name} />
             </div>
 
             <div>
               <label htmlFor="contact" className={labelClass}>
                 Phone or email
               </label>
-              <Input id="contact" name="contact" autoComplete="tel" required maxLength={255} />
+              <Input
+                id="contact"
+                name="contact"
+                autoComplete="tel"
+                required
+                maxLength={255}
+                aria-invalid={!!errors.contact}
+                aria-describedby={errors.contact ? "contact-error" : undefined}
+                onInput={() => errors.contact && setErrors((prev) => ({ ...prev, contact: undefined }))}
+              />
+              <FieldError id="contact-error" message={errors.contact} />
             </div>
 
             <div>
@@ -167,7 +222,12 @@ export default function Quote() {
             </Button>
 
             <p>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4">
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4"
+              >
                 Got photos? Send them on WhatsApp
               </a>
             </p>
@@ -175,21 +235,21 @@ export default function Quote() {
         )}
 
         <section aria-label="Other ways to get in touch" className="mt-6 space-y-3 border-t pt-5">
-          <ul className="space-y-3 font-medium">
+          <ul className="flex flex-wrap gap-x-6 font-medium">
             <li>
-              <a href={PHONE_HREF} className="inline-flex items-center gap-3 text-primary hover:underline">
+              <a href={PHONE_HREF} className="inline-flex min-h-11 items-center gap-3 text-primary hover:underline">
                 <Phone className="h-5 w-5" aria-hidden="true" />
                 {WHATSAPP_DISPLAY_NUMBER}
               </a>
             </li>
             <li>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-primary hover:underline">
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-3 text-primary hover:underline">
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
                 WhatsApp
               </a>
             </li>
             <li>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-3 break-all text-primary hover:underline">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 items-center gap-3 break-all text-primary hover:underline">
                 <Mail className="h-5 w-5 shrink-0" aria-hidden="true" />
                 {CONTACT_EMAIL}
               </a>

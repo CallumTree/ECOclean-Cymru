@@ -9,19 +9,29 @@ export function Footer() {
           {COMPANY.tradingName} is a trading name of {COMPANY.legalName}. Registered in {COMPANY.registeredIn}, company no.{" "}
           {COMPANY.number}. Registered office: {COMPANY.registeredOffice}.
         </p>
-        <ul className="flex flex-wrap gap-x-6 gap-y-2 font-medium text-foreground">
+        <ul className="flex flex-wrap gap-x-6 font-medium text-foreground">
           <li>
-            <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+            >
               Facebook
             </a>
           </li>
           <li>
-            <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+            <a
+              href={TIKTOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+            >
               TikTok
             </a>
           </li>
           <li>
-            <Link to="/privacy" className="underline-offset-4 hover:underline">
+            <Link to="/privacy" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
               Privacy
             </Link>
           </li>
