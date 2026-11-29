@@ -1,10 +1,11 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Loader2, Mail, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Layout } from "@/components/Layout";
+import { cn } from "@/lib/utils";
 import { OTHER_SERVICE, services } from "@/lib/services";
 import {
   CONTACT_EMAIL,
@@ -25,6 +26,11 @@ export default function Quote() {
   const preselected = options.some((o) => o.id === params.get("service")) ? params.get("service")! : "";
   const [service, setService] = useState(preselected);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const thanksRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (status === "sent") thanksRef.current?.focus();
+  }, [status]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -71,8 +77,10 @@ export default function Quote() {
         </ol>
 
         {status === "sent" ? (
-          <div role="status" className="mt-6 rounded-lg border p-6">
-            <h2 className="text-2xl text-foreground">Thanks, that's sent.</h2>
+          <div role="status" className="rise-in mt-6 rounded-lg border p-6">
+            <h2 ref={thanksRef} tabIndex={-1} className="text-2xl text-foreground focus:outline-none">
+              Thanks, that's sent.
+            </h2>
             <p className="mt-2 text-muted-foreground">Leanne will be in touch about your quote.</p>
             <Button asChild variant="secondary" className="mt-5">
               <Link to="/">Back to home</Link>
@@ -95,7 +103,12 @@ export default function Quote() {
                       onChange={() => setService(option.id)}
                       className="peer sr-only"
                     />
-                    <span className="inline-flex min-h-11 items-center rounded-full border border-input px-3.5 py-2 text-[0.9375rem] text-foreground transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-1">
+                    <span
+                      className={cn(
+                        "inline-flex min-h-11 items-center rounded-full border border-input px-3.5 py-2 text-[0.9375rem] text-foreground transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-1",
+                        option.id === preselected && "carried-over",
+                      )}
+                    >
                       {option.title}
                     </span>
                   </label>
@@ -138,7 +151,14 @@ export default function Quote() {
             )}
 
             <Button type="submit" size="lg" className="w-full sm:w-auto sm:min-w-56" disabled={status === "sending"}>
-              {status === "sending" ? "Sending…" : "Send"}
+              {status === "sending" ? (
+                <>
+                  <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                  Sending…
+                </>
+              ) : (
+                "Send"
+              )}
             </Button>
 
             <p>

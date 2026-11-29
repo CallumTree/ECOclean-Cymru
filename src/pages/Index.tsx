@@ -4,17 +4,36 @@ import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/Layout";
 import { whatsappLink } from "@/lib/constants";
 import { tabs } from "@/lib/services";
+import { useWipeIn } from "@/hooks/useWipeIn";
 import ovenBefore from "@/assets/real-photos/oven-before.jpg";
 import ovenAfter from "@/assets/real-photos/oven-after.jpg";
 import pubBar from "@/assets/real-photos/pub-bar.jpg";
 import bathroomAfter from "@/assets/real-photos/bathroom-after.jpg";
 
-const photos = [
+const photos: Photo[] = [
   { src: ovenBefore, alt: "Oven interior before cleaning, covered in burnt-on grease", label: "Before" },
-  { src: ovenAfter, alt: "The same oven after cleaning", label: "After" },
+  { src: ovenAfter, alt: "The same oven after cleaning", label: "After", wipe: true },
   { src: pubBar, alt: "Pub bar and seating area after a clean" },
   { src: bathroomAfter, alt: "Bathroom with shower and toilet after a clean" },
 ];
+
+type Photo = { src: string; alt: string; label?: string; wipe?: boolean };
+
+function PhotoTile({ photo }: { photo: Photo }) {
+  const wipeRef = useWipeIn<HTMLDivElement>();
+  return (
+    <li className="overflow-hidden rounded-md bg-muted">
+      <div ref={photo.wipe ? wipeRef : undefined} className="relative">
+        <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-square w-full object-cover" />
+        {photo.label && (
+          <span className="absolute left-2 top-2 rounded bg-eco-charcoal/85 px-2 py-0.5 text-sm font-medium text-white">
+            {photo.label}
+          </span>
+        )}
+      </div>
+    </li>
+  );
+}
 
 export default function Index() {
   return (
@@ -79,14 +98,7 @@ export default function Index() {
         </h2>
         <ul className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
           {photos.map((photo) => (
-            <li key={photo.src} className="relative overflow-hidden rounded-md bg-muted">
-              <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-square w-full object-cover" />
-              {photo.label && (
-                <span className="absolute left-2 top-2 rounded bg-eco-charcoal/85 px-2 py-0.5 text-sm font-medium text-white">
-                  {photo.label}
-                </span>
-              )}
-            </li>
+            <PhotoTile key={photo.src} photo={photo} />
           ))}
         </ul>
       </section>
