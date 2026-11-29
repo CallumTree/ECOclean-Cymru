@@ -28,7 +28,7 @@ export const services: Service[] = [
     id: "builders",
     tab: "business",
     title: "Builders and site cleans",
-    line: "Welfare units, builder cleans and handover cleans. RAMS supplied before work starts.",
+    line: "Welfare units, builder cleans and handover cleans. RAMS on request.",
   },
   {
     id: "holiday-lets",
