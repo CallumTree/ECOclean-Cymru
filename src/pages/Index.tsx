@@ -259,7 +259,11 @@ const Index = () => {
             {servicePillars.map((pillar, i) => (
               <motion.div
                 key={pillar.id}
-                className="group flex flex-col bg-card border border-border/60 rounded-xl overflow-hidden hover:border-primary/40 hover:shadow-lg transition-all duration-300"
+                className={`group flex flex-col bg-card border border-border/60 rounded-xl overflow-hidden hover:border-primary/40 hover:shadow-lg transition-all duration-300 ${
+                  i === servicePillars.length - 1
+                    ? "md:col-span-2 md:justify-self-center md:w-[calc(50%-1rem)] lg:col-span-1 lg:w-auto lg:justify-self-stretch"
+                    : ""
+                }`}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
