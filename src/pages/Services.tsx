@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { Layout } from "@/components/Layout";
 import { services, tabs, type ServiceTab } from "@/lib/services";
 import ecoFlatlay from "@/assets/stock/eco-flatlay.jpg";
+import { Accent } from "@/components/Accent";
 
 const legacyHashes: Record<string, ServiceTab> = {
   "#commercial": "business",
@@ -36,7 +37,9 @@ export default function Services() {
         />
         <div aria-hidden="true" className="absolute inset-0 bg-eco-charcoal/70" />
         <div className="container-site relative py-10 md:py-16">
-          <h1 className="text-4xl text-white md:text-5xl">Services</h1>
+          <h1 className="text-4xl text-white md:text-5xl">
+            Our <Accent onDark>services.</Accent>
+          </h1>
         </div>
       </section>
 

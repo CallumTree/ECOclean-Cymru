@@ -1,5 +1,6 @@
 import { Layout } from "@/components/Layout";
 import { COMPANY, CONTACT_EMAIL } from "@/lib/constants";
+import { Accent } from "@/components/Accent";
 
 const sections = [
   {
@@ -52,7 +53,9 @@ export default function Privacy() {
   return (
     <Layout>
       <div className="container-site max-w-2xl py-8 md:py-14">
-        <h1 className="text-4xl text-foreground md:text-5xl">Privacy notice</h1>
+        <h1 className="text-4xl text-foreground md:text-5xl">
+          Privacy <Accent>notice</Accent>
+        </h1>
         <p className="mt-2 text-muted-foreground">Last updated November 2026</p>
 
         <div className="mt-8 space-y-7">

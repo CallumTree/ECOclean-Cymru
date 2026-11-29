@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Layout } from "@/components/Layout";
 import { cn } from "@/lib/utils";
 import { OTHER_SERVICE, services } from "@/lib/services";
+import { Accent } from "@/components/Accent";
 import {
   CONTACT_EMAIL,
   PHONE_HREF,
@@ -98,7 +99,9 @@ export default function Quote() {
   return (
     <Layout>
       <div className="container-site max-w-2xl py-6 md:py-14">
-        <h1 className="text-4xl text-foreground md:text-5xl">Get a quote</h1>
+        <h1 className="text-4xl text-foreground md:text-5xl">
+          Get a <Accent>quote</Accent>
+        </h1>
 
         <ol className="mt-4 grid grid-cols-3 gap-2 text-sm text-foreground">
           {steps.map((step, i) => (

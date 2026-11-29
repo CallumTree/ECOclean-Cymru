@@ -12,6 +12,7 @@ import bathroomAfter from "@/assets/real-photos/bathroom-after.jpg";
 import heroKitchen from "@/assets/stock/hero-kitchen.jpg";
 import buildingSite from "@/assets/stock/building-site.jpg";
 import holidayLet from "@/assets/stock/holiday-let.jpg";
+import { Accent } from "@/components/Accent";
 
 const tabImages: Record<ServiceTab, string> = { business: buildingSite, homes: holidayLet };
 
@@ -63,7 +64,9 @@ export default function Index() {
           className="absolute inset-0 bg-eco-tint/80 md:bg-transparent md:bg-gradient-to-r md:from-eco-tint md:from-45% md:via-eco-tint/85 md:via-60% md:to-eco-tint/0"
         />
         <div className="container-site relative py-10 md:py-28">
-          <h1 className="text-[2.5rem] leading-[1.05] text-foreground md:text-6xl">Cleaning in Pembrokeshire.</h1>
+          <h1 className="text-[2.5rem] leading-[1.05] text-foreground md:text-6xl">
+            Cleaning in <Accent>Pembrokeshire.</Accent>
+          </h1>
           <p className="mt-3 text-lg text-muted-foreground md:text-xl">Businesses, holiday lets and homes.</p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -115,7 +118,9 @@ export default function Index() {
 
       <section className="container-site pb-8 md:pb-12">
         <div className="border-l-2 border-eco-gold pl-5">
-          <h2 className="text-2xl text-foreground md:text-3xl">Meet Leanne</h2>
+          <h2 className="text-2xl text-foreground md:text-3xl">
+            Meet <Accent>Leanne</Accent>
+          </h2>
           <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">
             I'm Leanne, owner of ECOclean Cymru. I'm based in Pembrokeshire and do the cleaning myself, so the person you
             speak to is the person who turns up. Eco-friendly products come as standard.
@@ -125,7 +130,7 @@ export default function Index() {
 
       <section className="container-site pb-10 md:pb-16" aria-labelledby="work-heading">
         <h2 id="work-heading" className="text-2xl text-foreground md:text-3xl">
-          Photos from real jobs
+          Photos from <Accent>real jobs</Accent>
         </h2>
         <ul className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
           {photos.map((photo) => (

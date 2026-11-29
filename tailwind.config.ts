@@ -7,6 +7,7 @@ export default {
       fontFamily: {
         heading: ['"Schibsted Grotesk Variable"', "system-ui", "sans-serif"],
         body: ['"Schibsted Grotesk Variable"', "system-ui", "sans-serif"],
+        accent: ['"Instrument Serif"', "Georgia", "serif"],
       },
       fontSize: {
         ui: ["0.9375rem", { lineHeight: "1.4" }],
@@ -30,6 +31,7 @@ export default {
         destructive: "hsl(var(--destructive))",
         eco: {
           gold: "hsl(var(--eco-gold))",
+          "gold-deep": "hsl(var(--eco-gold-deep))",
           tint: "hsl(var(--eco-tint))",
           charcoal: "hsl(var(--eco-charcoal))",
         },

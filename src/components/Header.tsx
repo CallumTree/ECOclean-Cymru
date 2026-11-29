@@ -3,6 +3,7 @@ import { Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PHONE_HREF, WHATSAPP_DISPLAY_NUMBER } from "@/lib/constants";
 import logo from "@/assets/logo-mark.png";
+import { Accent } from "@/components/Accent";
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
@@ -20,7 +21,9 @@ export function Header() {
       <div className="container-site flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5" aria-label="ECOclean Cymru home">
           <img src={logo} alt="" width={44} height={44} className="h-11 w-11" />
-          <span className="font-heading text-xl font-semibold tracking-[-0.01em] text-foreground">ECOclean Cymru</span>
+          <span className="font-heading text-xl font-semibold tracking-[-0.01em] text-foreground">
+            ECO<span className="font-medium text-primary">clean</span> <Accent>Cymru</Accent>
+          </span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
