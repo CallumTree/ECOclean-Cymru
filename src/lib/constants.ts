@@ -22,5 +22,3 @@ export const COMPANY = {
   registeredIn: "England and Wales",
   registeredOffice: "12 James Street, Neyland, Milford Haven, SA73 1RP",
 };
-
-export const WEB3FORMS_ACCESS_KEY = "dd18c611-7469-46b7-8d93-ed42f4204cb4";
