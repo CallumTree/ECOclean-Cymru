@@ -1,6 +1,11 @@
 {
   "name": "ecoclean-cymru",
   "compatibility_date": "2026-11-01",
+  // Build the site before every deploy, so a blank build command in the
+  // Cloudflare dashboard can never ship (or fail on) a missing ./dist folder.
+  "build": {
+    "command": "bun install --frozen-lockfile && bun run build"
+  },
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
