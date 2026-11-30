@@ -40,8 +40,9 @@ booking and no published pricing.
 ## Operating Context
 
 - Visitors are local and mostly on a phone. Enquiries arrive by WhatsApp or
-  phone (07432 670535), email (leanne@ecocleancymru.com) and the quote form,
-  which Web3Forms delivers to that inbox.
+  phone (07432 670535), email (leanne@ecocleancymru.com). The quote page prefills a WhatsApp message
+  (or an email as a fallback) for the customer to send; nothing is submitted
+  through the website.
 - Area covered: Haverfordwest, Milford Haven, Pembroke, Tenby, Narberth and
   nearby.
 - Holiday let work follows guest changeover times. Business cleaning often
@@ -62,8 +63,7 @@ booking and no published pricing.
   line that promises a single cleaner, including "Same cleaner every time"
   and "I do the cleaning myself, so the person you speak to is the person who
   turns up".
-- The quote form uses the Web3Forms free plan, which cannot take file
-  attachments. Customers send photos on WhatsApp.
+- No form backend. Customers add photos in the WhatsApp chat.
 - Hosted on Cloudflare (Workers static assets). No tracking or advertising
   cookies and no analytics.
 - English only. A Welsh-language version has not been decided.

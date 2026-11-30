@@ -12,8 +12,8 @@ const sections = [
   {
     heading: "What we collect",
     body: [
-      "Through the quote form: the service you choose, your postcode, name, phone number or email, and any details you add.",
-      "If you call, email or message us on WhatsApp: whatever you send, including any photos.",
+      "Enquiries come to us by WhatsApp, email or phone. The quote page on this website doesn't send or store anything itself: it fills in a WhatsApp message or email for you to send.",
+      "When you get in touch: your name, phone number or email address, postcode, the service you need and any details or photos you send. Leanne handles every enquiry herself.",
     ],
   },
   {
@@ -27,7 +27,7 @@ const sections = [
   {
     heading: "Who else handles it",
     body: [
-      "Web3Forms delivers quote form messages to our inbox. Google provides our email. WhatsApp handles any messages you send that way. Cloudflare hosts this website and processes basic technical information, such as your IP address, to deliver and protect it.",
+      "WhatsApp (Meta) handles messages you send that way. Google provides our email. Cloudflare hosts this website and processes basic technical information, such as your IP address, to deliver and protect it.",
       "Each of them handles your information to provide that service, under their own data protection terms, and some may process it outside the UK.",
     ],
   },
