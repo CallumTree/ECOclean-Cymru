@@ -9,7 +9,7 @@ export const pages: Record<string, PageMeta> = {
   "/": {
     title: "ECOclean Cymru | Cleaning in Pembrokeshire",
     description:
-      "Cleaning for businesses, building sites, holiday lets and homes across Pembrokeshire. Fully insured, DBS checked, same cleaner every time.",
+      "Cleaning for businesses, building sites, holiday lets and homes across Pembrokeshire. Fully insured and DBS checked.",
   },
   "/services/business": {
     title: "Business and Site Cleaning | ECOclean Cymru",

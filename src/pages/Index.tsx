@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Check, ChevronRight, MessageCircle } from "lucide-react";
+import { ChevronRight, IdCard, MessageCircle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/Layout";
 import { whatsappLink } from "@/lib/constants";
@@ -81,11 +81,14 @@ export default function Index() {
             </Button>
           </div>
 
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-ui font-medium text-foreground">
-            {["Fully insured", "DBS checked", "Same cleaner every time"].map((item) => (
-              <li key={item} className="flex items-center gap-1.5 whitespace-nowrap">
-                <Check className="h-4 w-4 text-primary" strokeWidth={2.5} aria-hidden="true" />
-                {item}
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-base font-medium text-foreground">
+            {[
+              { label: "Fully insured", Icon: ShieldCheck },
+              { label: "DBS checked", Icon: IdCard },
+            ].map(({ label, Icon }) => (
+              <li key={label} className="flex items-center gap-2 whitespace-nowrap">
+                <Icon className="h-5 w-5 shrink-0 text-primary" strokeWidth={2} aria-hidden="true" />
+                {label}
               </li>
             ))}
           </ul>
