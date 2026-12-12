@@ -94,9 +94,12 @@ booking and no published pricing.
 - **Stock photos:** the header and service-tile photos in `src/assets/stock/`
   are stock, not ECOclean jobs. Use them only as atmosphere; never caption or
   present them as real work, and replace them when real photos exist.
-- **Missing:** no customer reviews, testimonials, case studies, client logos
-  or accreditation badges. Add a reviews section only once real Google
-  reviews exist. Never invent any of these.
+- **Google reviews:** 5.0 from 7 real Google reviews, shown on Home as
+  plain text in `src/lib/reviews.ts` (first names only, wording exactly as
+  posted). Update the rating, count and list together when reviews change.
+  No Google widget or script, and no review or rating schema markup.
+- **Missing:** case studies, client logos and accreditation badges. Never
+  invent any of these, or any review.
 
 ## Product Principles
 
