@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ChevronRight, IdCard, MessageCircle, ShieldCheck } from "lucide-react";
+import { ChevronRight, IdCard, MessageCircle, ShieldCheck, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/Layout";
 import { whatsappLink } from "@/lib/constants";
@@ -13,6 +13,8 @@ import heroKitchen from "@/assets/stock/hero-kitchen.jpg";
 import buildingSite from "@/assets/stock/building-site.jpg";
 import holidayLet from "@/assets/stock/holiday-let.jpg";
 import { Accent } from "@/components/Accent";
+import { Reviews } from "@/components/Reviews";
+import { GOOGLE_RATING } from "@/lib/reviews";
 
 const tabImages: Record<ServiceTab, string> = { business: buildingSite, homes: holidayLet };
 
@@ -83,11 +85,12 @@ export default function Index() {
 
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-base font-medium text-foreground">
             {[
-              { label: "Fully insured", Icon: ShieldCheck },
-              { label: "DBS checked", Icon: IdCard },
-            ].map(({ label, Icon }) => (
+              { label: "Fully insured", Icon: ShieldCheck, iconClass: "text-primary" },
+              { label: "DBS checked", Icon: IdCard, iconClass: "text-primary" },
+              { label: `${GOOGLE_RATING} on Google`, Icon: Star, iconClass: "fill-eco-gold text-eco-gold" },
+            ].map(({ label, Icon, iconClass }) => (
               <li key={label} className="flex items-center gap-2 whitespace-nowrap">
-                <Icon className="h-5 w-5 shrink-0 text-primary" strokeWidth={2} aria-hidden="true" />
+                <Icon className={`h-5 w-5 shrink-0 ${iconClass}`} strokeWidth={2} aria-hidden="true" />
                 {label}
               </li>
             ))}
@@ -130,6 +133,8 @@ export default function Index() {
           </p>
         </div>
       </section>
+
+      <Reviews />
 
       <section className="container-site pb-10 md:pb-16" aria-labelledby="work-heading">
         <h2 id="work-heading" className="text-2xl text-foreground md:text-3xl">
