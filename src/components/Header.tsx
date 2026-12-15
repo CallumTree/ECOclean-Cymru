@@ -7,7 +7,7 @@ import { Accent } from "@/components/Accent";
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
-    "relative px-3 py-2 text-ui font-medium transition-colors hover:text-primary",
+    "relative inline-flex h-11 items-center px-3 text-ui font-medium transition-colors hover:text-primary",
     isActive
       ? "text-primary after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:bg-eco-gold"
       : "text-muted-foreground",
@@ -36,7 +36,7 @@ export function Header() {
           <NavLink to="/quote" className={linkClass}>
             Quote
           </NavLink>
-          <a href={PHONE_HREF} className="ml-3 inline-flex items-center gap-2 px-3 py-2 font-medium text-primary hover:underline">
+          <a href={PHONE_HREF} className="ml-3 inline-flex h-11 items-center gap-2 px-3 font-medium text-primary hover:underline">
             <Phone className="h-4 w-4" aria-hidden="true" />
             Call {WHATSAPP_DISPLAY_NUMBER}
           </a>
